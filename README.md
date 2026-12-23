@@ -168,7 +168,7 @@ Trending games are ranked from reviews published in the last 30 days using revie
 ## Demo link and notes
 
 - Local demo: http://localhost:5173 (run the setup steps above).
-- Hosted demo URL: pending deployment.
+- Hosted demo URL: [https://respawn-orcin.vercel.app](https://respawn-orcin.vercel.app).
 - Private messaging is a future enhancement. SMTP credentials are required for real password-reset email delivery.
 
 ## Vercel deployment
