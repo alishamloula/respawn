@@ -170,3 +170,9 @@ Trending games are ranked from reviews published in the last 30 days using revie
 - Local demo: http://localhost:5173 (run the setup steps above).
 - Hosted demo URL: pending deployment.
 - Private messaging is a future enhancement. SMTP credentials are required for real password-reset email delivery.
+
+## Vercel deployment
+
+The Vite frontend is served as static assets. /api routes are handled by the Node.js Vercel Function in api/index.js with a reused MongoDB connection. Configure MONGODB_URI for a hosted MongoDB database, JWT_SECRET as a production-only random secret and APP_URL as the deployed HTTPS URL in Vercel's environment settings. Configure SMTP when real password-reset mail is desired.
+
+The hosted screenshot limit is 4 MB to fit the Vercel Functions request body limit. Local development continues to support 5 MB. The hosted database should be separate from your local computer's database.

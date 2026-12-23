@@ -8,7 +8,7 @@ import { mailConfigured, sendPasswordReset } from './mail.js';
 
 export const authRouter = express.Router();
 const cookieName = 'respawn_session';
-const cookieOptions = { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/' };
+const cookieOptions = { httpOnly: true, secure: process.env.NODE_ENV === 'production' || process.env.VERCEL === '1', sameSite: 'lax', path: '/' };
 
 function startSession(res, user, status = 200) {
   const token = jwt.sign({ sub: user.id, version: user.sessionVersion ?? 0 }, process.env.JWT_SECRET, { expiresIn: '7d', algorithm: 'HS256' });
@@ -118,3 +118,4 @@ authRouter.post('/reset-password', resetLimit, async (req, res) => {
   res.clearCookie(cookieName, cookieOptions);
   res.json({ message: 'Your password has been reset. Sign in with your new password.' });
 });
+

@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => {
   const apiPort = Number(env.PORT || 4000);
   return {
     plugins: [react(), tailwindcss()],
+    define: { __SCREENSHOT_LIMIT_MB__: JSON.stringify(process.env.VERCEL === '1' ? 4 : 5) },
     server: { port: 5173, strictPort: true, proxy: { '/api': `http://127.0.0.1:${apiPort}` } },
     build: {
       rollupOptions: {
@@ -17,4 +18,5 @@ export default defineConfig(({ mode }) => {
     }
   };
 });
+
 

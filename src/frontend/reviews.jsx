@@ -143,13 +143,14 @@ function ReviewForm({ post }) {
       <label>Tags<input name="tags" defaultValue={post?.tags?.join(', ') || ''} placeholder="rpg, pc, co-op"/><small className="field-help">Separate up to 8 genre or platform tags with commas.</small></label>
       <div className="upload-field"><span className="field-label">Screenshot <small>(optional)</small></span>
         {currentImage && <div className="preview-image"><img src={currentImage} alt="Screenshot preview"/><button type="button" aria-label="Remove screenshot" onClick={() => { setFile(null); setRemoveImage(true); }}><X size={19}/></button></div>}
-        <label className="upload-button"><ImagePlus size={24}/><span>{currentImage ? 'Replace screenshot' : 'Choose screenshot'}<small>PNG, JPEG or WebP · up to 5 MB</small></span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={event => { const selected = event.target.files?.[0]; if (selected) { if (selected.size > 5 * 1024 * 1024) { setError('Screenshot must be smaller than 5 MB.'); return; } setError(''); setFile(selected); setRemoveImage(false); } event.target.value = ''; }}/></label>
+        <label className="upload-button"><ImagePlus size={24}/><span>{currentImage ? 'Replace screenshot' : 'Choose screenshot'}<small>PNG, JPEG or WebP · up to {__SCREENSHOT_LIMIT_MB__} MB</small></span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={event => { const selected = event.target.files?.[0]; if (selected) { if (selected.size > __SCREENSHOT_LIMIT_MB__ * 1024 * 1024) { setError(`Screenshot must be smaller than ${__SCREENSHOT_LIMIT_MB__} MB.`); return; } setError(''); setFile(selected); setRemoveImage(false); } event.target.value = ''; }}/></label>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       <div className="form-actions">{post && <button type="button" className="delete-button" disabled={busy} onClick={deleteReview}><Trash2 size={17}/> Delete review</button>}<button className="primary" disabled={busy}>{busy ? 'Saving…' : post ? 'Save changes' : 'Publish review'} <ArrowUpRight size={18}/></button></div>
     </form>
   </section>;
 }
+
 
 
 

@@ -9,7 +9,8 @@ import { searchPattern } from './search.js';
 import { notify } from './notification.js';
 
 export const postsRouter = express.Router();
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 6, fieldSize: 16 * 1024 } });
+const screenshotLimitMb = process.env.VERCEL === '1' ? 4 : 5;
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: screenshotLimitMb * 1024 * 1024, files: 1, fields: 6, fieldSize: 16 * 1024 } });
 const authorFields = 'name username avatar';
 
 postsRouter.use(requireAuth);
@@ -186,10 +187,11 @@ postsRouter.delete('/:id', async (req, res) => {
 });
 
 postsRouter.use((error, _req, res, next) => {
-  if (error instanceof multer.MulterError) return res.status(400).json({ message: error.code === 'LIMIT_FILE_SIZE' ? 'Screenshot must be smaller than 5 MB.' : 'Invalid screenshot upload.' });
+  if (error instanceof multer.MulterError) return res.status(400).json({ message: error.code === 'LIMIT_FILE_SIZE' ? `Screenshot must be smaller than ${screenshotLimitMb} MB.` : 'Invalid screenshot upload.' });
   if (error.status === 400) return res.status(400).json({ message: error.message });
   next(error);
 });
+
 
 
 
